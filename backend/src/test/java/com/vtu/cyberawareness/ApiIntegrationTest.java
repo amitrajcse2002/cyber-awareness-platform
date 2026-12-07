@@ -14,6 +14,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -26,6 +27,16 @@ class ApiIntegrationTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @Test
+    void corsPreflightAllowsVercelOrigins() throws Exception {
+        mockMvc.perform(options("/api/awareness")
+                        .header("Origin", "https://cyber-awareness-platform-c8rw3rfro-college-project-00ba.vercel.app")
+                        .header("Access-Control-Request-Method", "GET"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin",
+                        "https://cyber-awareness-platform-c8rw3rfro-college-project-00ba.vercel.app"));
+    }
 
     @Test
     void awarenessEndpointReturnsSeededResources() throws Exception {

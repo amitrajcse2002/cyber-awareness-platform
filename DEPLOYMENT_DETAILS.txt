@@ -1,0 +1,128 @@
+================================================================================
+VTU CYBER SECURITY AWARENESS PLATFORM (TOPIC 19)
+ONLINE HOSTING & DEPLOYMENT DETAILS (FOR FUTURE UPDATES)
+Last Updated: 2026-12-05
+================================================================================
+
+NOTE ON SECURITY:
+Never store database passwords, Neon connection strings with passwords, or
+admin passwords in this file if you push this repository to GitHub. Keep all
+secrets only inside Neon, Render, and Vercel Environment Variables.
+
+--------------------------------------------------------------------------------
+0. SOURCE CODE REPOSITORY (GITHUB)
+--------------------------------------------------------------------------------
+Website      : https://github.com
+Repository   : https://github.com/amitrajcse2002/cyber-awareness-platform
+Branch       : main
+Auto-Deploy  : Pushing to "main" automatically triggers redeploys on Render
+               (backend) and Vercel (frontend).
+
+--------------------------------------------------------------------------------
+1. ONLINE DATABASE — NEON (POSTGRESQL)
+--------------------------------------------------------------------------------
+Dashboard    : https://console.neon.tech
+Org ID       : org-morning-hall-93131522
+Project ID   : lively-base-51381375
+Branch       : production
+Region       : ap-southeast-1 (AWS Singapore)
+Host         : ep-polished-darkness-biyy4kx6-pooler.c-5.ap-southeast-1.aws.neon.tech
+Port         : 5432
+Database     : neondb
+Role / User  : neondb_owner
+SSL Mode     : require
+Password     : <Stored in Neon / Render Env Vars only — DO NOT paste here>
+
+Tables Auto-Managed By:
+- Spring Boot JPA + Hibernate (ddl-auto=update)
+- Initial data seeded automatically by:
+  backend/src/main/java/com/vtu/cyberawareness/config/DataInitializer.java
+- Reference SQL files:
+  database/schema.sql
+  database/seed.sql
+
+--------------------------------------------------------------------------------
+2. ONLINE BACKEND — RENDER (JAVA 21 + SPRING BOOT 3)
+--------------------------------------------------------------------------------
+Dashboard      : https://dashboard.render.com
+Live URL       : https://cyber-awareness-platform-lbuy.onrender.com
+Health Check   : https://cyber-awareness-platform-lbuy.onrender.com/api/health
+Root Directory : backend
+Runtime        : Docker (uses backend/Dockerfile, -Xmx384m for 512MB free tier)
+Instance Type  : Free (sleeps after 15 min idle; wakes in ~50s on request)
+
+Required Environment Variables in Render:
+- SPRING_PROFILES_ACTIVE   = postgres
+- DB_HOST                  = ep-polished-darkness-biyy4kx6-pooler.c-5.ap-southeast-1.aws.neon.tech
+- DB_PORT                  = 5432
+- DB_NAME                  = neondb
+- DB_USER                  = neondb_owner
+- DB_PASSWORD              = <Paste fresh Neon password in Render UI>
+- DB_SSLMODE               = require
+- APP_ADMIN_USERNAME       = admin
+- APP_ADMIN_PASSWORD       = <Set your admin password in Render UI>
+- APP_CORS_ALLOWED_ORIGINS = https://cyber-awareness-platform-c8rw3rfro-college-project-00ba.vercel.app,https://*.vercel.app
+
+Backend REST Endpoints:
+- GET  /api/health
+- GET  /api/awareness?category=ALL|PHISHING|DIGITAL_ARREST|MALICIOUS_APPS
+- POST /api/analyze/url
+- POST /api/analyze/message
+- GET  /api/quiz
+- POST /api/quiz/submit
+- GET  /api/survey/questions
+- POST /api/survey
+- GET  /api/admin/statistics   (HTTP Basic Auth required)
+- GET  /api/admin/me           (HTTP Basic Auth required)
+
+--------------------------------------------------------------------------------
+3. ONLINE FRONTEND — VERCEL (REACT 18 + VITE)
+--------------------------------------------------------------------------------
+Dashboard        : https://vercel.com
+Live Website URL : https://cyber-awareness-platform-c8rw3rfro-college-project-00ba.vercel.app
+Root Directory   : frontend
+Framework Preset : Vite
+Build Command    : npm run build
+Output Directory : dist
+SPA Routing File : frontend/vercel.json
+
+Required Environment Variable in Vercel:
+- VITE_API_BASE_URL = https://cyber-awareness-platform-lbuy.onrender.com/api   (no trailing slash)
+
+Alternative Frontend Option (Already Configured):
+- Netlify: https://app.netlify.com
+  Files ready: netlify.toml, frontend/public/_redirects
+
+--------------------------------------------------------------------------------
+4. HOW TO UPDATE THE PROJECT IN THE FUTURE
+--------------------------------------------------------------------------------
+A. Update Code (Frontend or Backend):
+   1. Edit files locally in VS Code.
+   2. Verify locally:
+      - Backend tests : cd backend && mvn test
+      - Frontend build: cd frontend && npm run build
+   3. Push to GitHub:
+      git add .
+      git commit -m "Describe your update"
+      git push origin main
+   4. Render & Vercel will rebuild and deploy automatically from "main".
+
+B. Update Environment Variables:
+   - If Backend URL changes -> update VITE_API_BASE_URL in Vercel and Redeploy.
+   - If Frontend URL changes -> update APP_CORS_ALLOWED_ORIGINS in Render.
+   - If Neon password resets -> update DB_PASSWORD in Render.
+
+C. Keep Free Render Backend Awake During Demo / Survey Session:
+   - Open <YOUR_RENDER_URL>/api/health 2 minutes before demo, OR
+   - Create a free HTTP monitor on https://uptimerobot.com pinging
+     <YOUR_RENDER_URL>/api/health every 10 minutes.
+
+D. Run Locally on Laptop:
+   - Backend (default local H2 DB):
+     cd backend
+     mvn spring-boot:run "-Dspring-boot.run.jvmArguments=-Xmx512m"
+   - Frontend:
+     cd frontend
+     npm run dev
+     Open http://localhost:5173
+================================================================================
