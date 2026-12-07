@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
 import HomePage from './pages/HomePage.jsx';
 import LearnPage from './pages/LearnPage.jsx';
 import UrlCheckerPage from './pages/UrlCheckerPage.jsx';
@@ -10,9 +11,9 @@ import AdminPage from './pages/AdminPage.jsx';
 
 export default function App() {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="app-shell">
       <Navbar />
-      <main className="container main-content" style={{ flex: 1 }}>
+      <main className="container main-content">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/learn" element={<LearnPage />} />
@@ -23,11 +24,7 @@ export default function App() {
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </main>
-      <footer className="footer">
-        <div className="container">
-          VTU Community / Societal Project (Topic 19) • Cyber Security Awareness Platform • Educational use only
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
