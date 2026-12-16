@@ -12,8 +12,9 @@ export default function Footer() {
               <strong style={{ color: '#ffffff', fontSize: '1.05rem' }}>CyberShield VTU</strong>
             </div>
             <p>
-              A community-focused cybersecurity awareness platform built for VTU Topic 19 (Bengaluru) covering
-              Phishing, Digital Arrest Scams, and Malicious Mobile Applications.
+              A community-focused cybersecurity awareness platform built at{' '}
+              <strong style={{ color: '#e2e8f0' }}>HKBK College of Engineering, Bengaluru</strong> for VTU Topic 19,
+              covering Phishing, Digital Arrest Scams, and Malicious Mobile Applications.
             </p>
             <p style={{ fontSize: '0.8rem', color: '#64748b' }}>
               Educational prototype only: URLs are inspected lexically without visiting them, and raw personal messages
@@ -55,7 +56,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>VTU Community / Societal Project • Topic 19 • React + Spring Boot + PostgreSQL</span>
+          <span>HKBK College of Engineering, Bengaluru • VTU Topic 19 • React + Spring Boot + PostgreSQL</span>
           <span>Always verify suspicious links &amp; calls independently</span>
         </div>
       </div>

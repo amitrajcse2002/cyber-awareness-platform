@@ -2,8 +2,13 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   ClipboardList,
+  Cpu,
+  Database,
+  GraduationCap,
   HelpCircle,
+  Layers,
   Link2,
   Lock,
   MessageSquareWarning,
@@ -20,13 +25,13 @@ export default function HomePage() {
         <div className="hero-grid">
           <div>
             <div className="hero-pill">
-              <ShieldCheck size={15} /> VTU Community Project • Bengaluru Awareness Initiative
+              <GraduationCap size={15} /> HKBK College of Engineering, Bengaluru • VTU Topic 19
             </div>
             <h1>Recognise Phishing, Digital Arrest Scams &amp; Malicious Apps Before You Click</h1>
             <p>
-              An accessible, mobile-friendly cybersecurity awareness platform for students and citizens. Learn real red
-              flags from CERT-In guidance, inspect suspicious links and messages safely using transparent rules, and
-              measure your readiness.
+              A mobile-first cybersecurity awareness platform and community study initiative. Explore guided lessons
+              grounded in CERT-In advisories, inspect suspicious links and messages safely using transparent rules, and
+              evaluate awareness through interactive quizzes and anonymous surveys.
             </p>
             <div className="btn-row">
               <Link to="/url-checker" className="btn btn-primary" style={{ textDecoration: 'none' }}>
@@ -65,6 +70,50 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* About Project & Institution Overview */}
+      <section className="card" style={{ marginBottom: '1.85rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
+          <div style={{ flex: '1 1 540px' }}>
+            <span className="badge badge-category">About This Community Project</span>
+            <h2 style={{ margin: '0.5rem 0 0.45rem', fontSize: '1.38rem' }}>
+              Bridging Technical Cyber Guidance and Everyday Digital Safety
+            </h2>
+            <p style={{ margin: '0 0 0.75rem', color: 'var(--muted)', fontSize: '0.94rem' }}>
+              Developed under the <strong>VTU Community / Societal Project (Topic 19)</strong> at{' '}
+              <strong>HKBK College of Engineering, Nagawara, Bengaluru</strong>, this platform translates official{' '}
+              <strong>CERT-In</strong> and <strong>National Cyber Crime Reporting Portal (1930)</strong> guidance into
+              accessible education and hands-on inspection tools for students, families, and local residents.
+            </p>
+            <div className="btn-row" style={{ gap: '0.5rem' }}>
+              <span className="tech-pill"><Layers size={14} color="#2563eb" /> React 18 + Vite</span>
+              <span className="tech-pill"><Cpu size={14} color="#2563eb" /> Java 21 + Spring Boot 3</span>
+              <span className="tech-pill"><Database size={14} color="#059669" /> PostgreSQL</span>
+              <span className="tech-pill"><CheckCircle2 size={14} color="#059669" /> 46 Automated Tests</span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              flex: '1 1 280px',
+              background: 'var(--surface-alt)',
+              border: '1px solid var(--border)',
+              borderRadius: '12px',
+              padding: '0.95rem 1.05rem',
+            }}
+          >
+            <strong style={{ display: 'block', marginBottom: '0.45rem', color: 'var(--navy)' }}>
+              Strict Ethical &amp; Safety Boundaries
+            </strong>
+            <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.86rem', color: 'var(--muted)' }}>
+              <li style={{ marginBottom: '0.25rem' }}>Never fetches, connects to, or executes submitted URLs</li>
+              <li style={{ marginBottom: '0.25rem' }}>Never stores raw user messages, URLs, OTPs, or PINs</li>
+              <li>Provides transparent rule indicators—not a claim of 100% fraud detection</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Threat Categories */}
       <div style={{ marginBottom: '1.85rem' }}>
         <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.35rem' }}>Core Threat Categories</h2>
         <p style={{ margin: '0 0 1rem', color: 'var(--muted)', fontSize: '0.94rem' }}>
@@ -113,6 +162,91 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* How the Platform & Community Workflow Operates */}
+      <div style={{ marginBottom: '1.85rem' }}>
+        <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.35rem' }}>How the Platform Works</h2>
+        <p style={{ margin: '0 0 1rem', color: 'var(--muted)', fontSize: '0.94rem' }}>
+          A 4-stage workflow combining public engagement with explainable rule-based analysis.
+        </p>
+
+        <div className="grid grid-4">
+          <div className="card">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.55rem' }}>
+              <span className="step-badge">1</span>
+              <strong>Baseline Survey</strong>
+            </div>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)' }}>
+              12 anonymous multiple-choice questions capture awareness gaps on phishing, digital arrest, and app permissions.
+            </p>
+          </div>
+
+          <div className="card">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.55rem' }}>
+              <span className="step-badge">2</span>
+              <strong>Guided Learning</strong>
+            </div>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)' }}>
+              10 concise lessons explain real red flags, prevention checklists, and official CERT-In &amp; 1930 references.
+            </p>
+          </div>
+
+          <div className="card">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.55rem' }}>
+              <span className="step-badge">3</span>
+              <strong>Rule Checkers</strong>
+            </div>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)' }}>
+              11 URL rules and 7 message rules score inputs (0–100) and highlight exact triggered indicators safely offline.
+            </p>
+          </div>
+
+          <div className="card">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.55rem' }}>
+              <span className="step-badge">4</span>
+              <strong>Pre/Post Evaluation</strong>
+            </div>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)' }}>
+              A 10-question quiz with explanations and an Admin dashboard measure awareness improvement after sessions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Understanding Risk Indicator Scores */}
+      <div style={{ marginBottom: '1.85rem' }}>
+        <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.35rem' }}>Understanding Risk Indicator Scores</h2>
+        <p style={{ margin: '0 0 1rem', color: 'var(--muted)', fontSize: '0.94rem' }}>
+          Both checkers compute a weighted score capped at 100 and explain every matched warning rule.
+        </p>
+
+        <div className="grid grid-3">
+          <div className="card" style={{ background: 'var(--low-bg)', borderColor: 'var(--low-border)' }}>
+            <span className="badge badge-LOW">0 – 19 • Low Indicator Score</span>
+            <p style={{ margin: '0.6rem 0 0', fontSize: '0.89rem', color: '#064e3b' }}>
+              Few configured warning patterns detected. <strong>Not proof of safety</strong>—always verify links or
+              payment requests independently.
+            </p>
+          </div>
+
+          <div className="card" style={{ background: 'var(--med-bg)', borderColor: 'var(--med-border)' }}>
+            <span className="badge badge-MEDIUM">20 – 49 • Medium Indicator Score</span>
+            <p style={{ margin: '0.6rem 0 0', fontSize: '0.89rem', color: '#78350f' }}>
+              Some suspicious patterns found (such as shortened links, urgency, or unfamiliar domains). Verify through an
+              official app or helpline before acting.
+            </p>
+          </div>
+
+          <div className="card" style={{ background: 'var(--high-bg)', borderColor: 'var(--high-border)' }}>
+            <span className="badge badge-HIGH">50 – 100 • High Indicator Score</span>
+            <p style={{ margin: '0.6rem 0 0', fontSize: '0.89rem', color: '#7f1d1d' }}>
+              Multiple or severe indicators detected (e.g., OTP request, IP host, Digital Arrest coercion, or .apk lure).
+              Do not click, install, or transfer funds.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive Tools & Community Participation */}
       <div style={{ marginBottom: '1.85rem' }}>
         <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.35rem' }}>Interactive Tools &amp; Community Participation</h2>
         <p style={{ margin: '0 0 1rem', color: 'var(--muted)', fontSize: '0.94rem' }}>
